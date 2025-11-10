@@ -1,0 +1,48 @@
+{
+  "type": "page",
+  "body": {
+    "type": "form",
+    "mode": "horizontal",
+    "api": "/saveForm",
+    "body": [
+      {
+        "label": "Name",
+        "type": "input-text",
+        "name": "name",
+        "id": "u:33b416a4ef97"
+      },
+      {
+        "label": "Email",
+        "type": "input-email",
+        "name": "email",
+        "id": "u:628ebc07a7b7"
+      },
+      {
+        "type": "input-image",
+        "label": "图片上传",
+        "name": "image",
+        "autoUpload": true,
+        "proxy": true,
+        "uploadType": "fileReceptor",
+        "imageClassName": "r w-full",
+        "id": "u:2293b12548fe",
+        "accept": ".jpeg, .jpg, .png, .gif",
+        "multiple": false,
+        "hideUploadButton": false
+      }
+    ],
+    "id": "u:1b058b01f253",
+    "actions": [
+      {
+        "type": "submit",
+        "label": "提交",
+        "primary": true,
+        "id": "u:b09e3fc9c6e9"
+      }
+    ],
+    "feat": "Insert",
+    "dsType": "api",
+    "labelAlign": "left"
+  },
+  "title": "表单页面"
+}
