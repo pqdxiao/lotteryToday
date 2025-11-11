@@ -19,7 +19,7 @@ func main() {
 			return true
 		},
 		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
-		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization", "CAXA"},
+		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
 		ExposeHeaders:    []string{"Content-Length"},
 		AllowCredentials: true,
 		MaxAge:           12 * time.Hour,
@@ -32,4 +32,9 @@ func main() {
 	if err := r.Run(":8081"); err != nil {
 		panic(err)
 	}
+}
+
+func init() {
+	// 读取配置srv.toml
+
 }
