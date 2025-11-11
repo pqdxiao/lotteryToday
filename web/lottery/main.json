@@ -1,48 +1,137 @@
 {
   "type": "page",
-  "body": {
-    "type": "form",
-    "mode": "horizontal",
-    "api": "/saveForm",
-    "body": [
-      {
-        "label": "Name",
-        "type": "input-text",
-        "name": "name",
-        "id": "u:33b416a4ef97"
-      },
-      {
-        "label": "Email",
-        "type": "input-email",
-        "name": "email",
-        "id": "u:628ebc07a7b7"
-      },
-      {
-        "type": "input-image",
-        "label": "图片上传",
-        "name": "image",
-        "autoUpload": true,
-        "proxy": true,
-        "uploadType": "fileReceptor",
-        "imageClassName": "r w-full",
-        "id": "u:2293b12548fe",
-        "accept": ".jpeg, .jpg, .png, .gif",
-        "multiple": false,
-        "hideUploadButton": false
-      }
-    ],
-    "id": "u:1b058b01f253",
-    "actions": [
-      {
-        "type": "submit",
-        "label": "提交",
-        "primary": true,
-        "id": "u:b09e3fc9c6e9"
-      }
-    ],
-    "feat": "Insert",
-    "dsType": "api",
-    "labelAlign": "left"
+  "body": [
+    {
+      "type": "service",
+      "api": "HOST/api/sample?perPage=5",
+      "body": [
+        {
+          "type": "table2",
+          "title": "表格标题 - ${rows.length}",
+          "source": "$rows",
+          "canAccessSuperData": true,
+          "columns": [
+            {
+              "title": "Engine",
+              "name": "engine",
+              "width": 120,
+              "id": "u:c48a35f643a6"
+            },
+            {
+              "title": "Version",
+              "name": "version",
+              "type": "property",
+              "items": [
+                {
+                  "label": "cpu",
+                  "content": "1 core"
+                },
+                {
+                  "label": "memory",
+                  "content": "4G"
+                },
+                {
+                  "label": "disk",
+                  "content": "80G"
+                },
+                {
+                  "label": "network",
+                  "content": "4M",
+                  "span": 2
+                },
+                {
+                  "label": "IDC",
+                  "content": "beijing"
+                },
+                {
+                  "label": "Note",
+                  "content": "其它说明",
+                  "span": 3
+                }
+              ],
+              "id": "u:d0a17d255cb8"
+            },
+            {
+              "title": "Browser",
+              "name": "browser",
+              "id": "u:4e7bfc16848f"
+            },
+            {
+              "title": "Operation",
+              "name": "operation",
+              "type": "button",
+              "label": "删除",
+              "size": "sm",
+              "disabledOn": "${flag}",
+              "id": "u:ce62fda086ac"
+            }
+          ],
+          "footer": {
+            "type": "tpl",
+            "tpl": "表格Footer",
+            "id": "u:bfc75026e89a"
+          },
+          "id": "u:3b28c159fc7d"
+        }
+      ],
+      "id": "u:4c2055f4e390",
+      "dsType": "api"
+    },
+    {
+      "type": "form",
+      "mode": "horizontal",
+      "api": "/saveForm",
+      "body": [
+        {
+          "label": "Name",
+          "type": "input-text",
+          "name": "name",
+          "id": "u:33b416a4ef97"
+        },
+        {
+          "label": "Email",
+          "type": "input-email",
+          "name": "email",
+          "id": "u:628ebc07a7b7"
+        },
+        {
+          "type": "input-image",
+          "label": "图片上传",
+          "name": "image",
+          "autoUpload": true,
+          "proxy": true,
+          "uploadType": "fileReceptor",
+          "imageClassName": "r w-full",
+          "id": "u:2293b12548fe",
+          "accept": ".jpeg, .jpg, .png, .gif",
+          "multiple": false,
+          "hideUploadButton": false
+        }
+      ],
+      "id": "u:1b058b01f253",
+      "actions": [
+        {
+          "type": "submit",
+          "label": "提交",
+          "primary": true,
+          "id": "u:b09e3fc9c6e9"
+        }
+      ],
+      "feat": "Insert",
+      "dsType": "api",
+      "labelAlign": "left"
+    }
+  ],
+  "title": "今天你中了吗?",
+  "id": "u:5bbd507455c5",
+  "asideResizor": false,
+  "pullRefresh": {
+    "disabled": true
   },
-  "title": "表单页面"
+  "regions": [
+    "body",
+    "toolbar",
+    "header",
+    "aside"
+  ]
 }
